@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Undangan Date Spesial 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+/* ===================== RESET & BASE ===================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink-deep: #E8779A;
+  --pink-mid: #F4A8C0;
+  --pink-light: #FFD6E3;
+  --pink-pale: #FFF0F5;
+  --cream: #FFF8F0;
+  --rose-gold: #C9908A;
+  --rose-gold-light: #E8C4C0;
+  --white: #FFFFFF;
+  --text-dark: #5C3A4A;
+  --text-mid: #8A5A6A;
+  --text-light: #C49AAA;
+  --gold: #D4AF7A;
+  --gold-light: #F0DDB4;
+  --shadow-pink: rgba(232,119,154,0.25);
+  --glass: rgba(255,255,255,0.45);
+  --glass-border: rgba(255,255,255,0.65);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--pink-pale);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ===================== PAGE SYSTEM ===================== */
+.page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.95) translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1;
+  padding: 20px;
+}
+
+.page.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: scale(1) translateY(0);
+  z-index: 10;
+}
+
+.page.exit {
+  opacity: 0;
+  transform: scale(1.05) translateY(-20px);
+  z-index: 5;
+}
+
+/* ===================== CANVAS BG ===================== */
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===================== HEARTS CANVAS ===================== */
+#heartsCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===================== GLASSMORPHISM CARD ===================== */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 28px;
+  box-shadow: 0 8px 40px var(--shadow-pink), 0 2px 8px rgba(255,255,255,0.5) inset;
+  padding: 40px;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink-deep), var(--rose-gold));
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 40px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 25px var(--shadow-pink);
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.2);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-primary:hover::after { opacity: 1; }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 35px var(--shadow-pink); }
+.btn-primary:active { transform: translateY(0); }
+
+/* ===================== FLOATING ELEMENTS ===================== */
+.float-heart {
+  position: absolute;
+  animation: floatUp linear infinite;
+  pointer-events: none;
+  font-size: 1.4rem;
+  opacity: 0;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-120px) rotate(360deg); opacity: 0; }
+}
+
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  animation: sparkleAnim 2s ease-in-out infinite;
+}
+
+@keyframes sparkleAnim {
+  0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1) rotate(180deg); opacity: 1; }
+}
+
+/* ===================== PAGE 1 — PEMBUKAAN ===================== */
+#page1 {
+  background: linear-gradient(160deg, #FFD6E3 0%, #FFF0F5 40%, #FFE4F0 70%, #FFDCE8 100%);
+}
+
+.p1-clouds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255,255,255,0.75);
+  border-radius: 50px;
+  filter: blur(1px);
+  animation: cloudDrift linear infinite;
+}
+
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: rgba(255,255,255,0.75);
+  border-radius: 50%;
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(-200px); }
+  to { transform: translateX(110vw); }
+}
+
+.photo-frame-heart {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  margin: 0 auto 24px;
+}
+
+.photo-frame-heart svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 25px rgba(232,119,154,0.5));
+  animation: heartBeat 2s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.08); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.05); }
+  60% { transform: scale(1); }
+}
+
+.photo-frame-heart img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid white;
+}
+
+.p1-title {
+  font-family: 'Sacramento', cursive;
+  font-size: 3.5rem;
+  color: var(--pink-deep);
+  text-align: center;
+  line-height: 1;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 12px rgba(232,119,154,0.3);
+}
+
+.p1-subtitle {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.15rem;
+  color: var(--text-mid);
+  text-align: center;
+  margin-bottom: 32px;
+  font-weight: 600;
+}
+
+/* Envelope animation */
+.envelope-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  background: rgba(255,220,235,0.5);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.envelope-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.envelope {
+  width: 280px;
+  height: 200px;
+  position: relative;
+  animation: envelopeScale 0.5s ease-out;
+}
+
+@keyframes envelopeScale {
+  from { transform: scale(0) rotate(-10deg); }
+  to { transform: scale(1) rotate(0deg); }
+}
+
+.envelope-body {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #FFB6C1, #FFC8D4);
+  border-radius: 8px 8px 16px 16px;
+  box-shadow: 0 12px 40px rgba(232,119,154,0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background: linear-gradient(135deg, #FFD0DD, #FFADC0);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+}
+
+.envelope-flap.open {
+  transform: rotateX(-180deg);
+}
+
+.envelope-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.5rem;
+}
+
+/* ===================== PAGE 2 — MAU DATE? ===================== */
+#page2 {
+  background: linear-gradient(160deg, #FFE4F0 0%, #FFF0F5 50%, #FFD6E7 100%);
+}
+
+.p2-question {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: var(--text-dark);
+  text-align: center;
+  line-height: 1.4;
+  margin-bottom: 32px;
+  font-style: italic;
+}
+
+.chibi-cat {
+  font-size: 5rem;
+  animation: catBounce 1s ease-in-out infinite;
+  display: block;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+@keyframes catBounce {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.p2-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  position: relative;
+  min-height: 80px;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #E8779A, #C9908A);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 18px 48px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(232,119,154,0.4);
+  transition: all 0.3s ease;
+  animation: yesPulse 2s ease-in-out infinite;
+}
+
+@keyframes yesPulse {
+  0%, 100% { box-shadow: 0 8px 30px rgba(232,119,154,0.4); }
+  50% { box-shadow: 0 12px 40px rgba(232,119,154,0.7); }
+}
+
+.btn-yes:hover { transform: scale(1.08) translateY(-3px); }
+
+.btn-no {
+  background: linear-gradient(135deg, #D4B8C0, #C0A0AC);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 18px 48px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(180,140,150,0.3);
+  transition: left 0.15s ease, top 0.15s ease, position 0s;
+  position: relative;
+}
+
+/* ===================== PAGE 3 — PILIH BULAN ===================== */
+#page3 {
+  background: linear-gradient(160deg, #FFE4F2 0%, #FFF5FA 50%, #FFD6E7 100%);
+}
+
+.page-title {
+  font-family: 'Sacramento', cursive;
+  font-size: 3rem;
+  color: var(--pink-deep);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.page-sub {
+  font-size: 1rem;
+  color: var(--text-mid);
+  text-align: center;
+  margin-bottom: 28px;
+  font-weight: 600;
+}
+
+.months-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.month-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 2px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 20px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+  overflow: hidden;
+}
+
+.month-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(232,119,154,0.15), rgba(201,144,138,0.1));
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 20px;
+}
+
+.month-card:hover { transform: translateY(-6px) scale(1.03); }
+.month-card:hover::before { opacity: 1; }
+
+.month-card.selected {
+  border-color: var(--pink-deep);
+  background: linear-gradient(135deg, rgba(232,119,154,0.25), rgba(255,255,255,0.6));
+  box-shadow: 0 8px 30px var(--shadow-pink), 0 0 0 2px var(--pink-deep);
+  transform: translateY(-6px) scale(1.05);
+}
+
+.month-emoji { font-size: 2rem; display: block; margin-bottom: 8px; }
+.month-name { font-weight: 800; font-size: 1rem; color: var(--text-dark); }
+.month-hearts { position: absolute; inset: 0; pointer-events: none; }
+
+/* ===================== PAGE 4 — PILIH TANGGAL ===================== */
+#page4 {
+  background: linear-gradient(160deg, #FFF0F5 0%, #FFE4F0 50%, #FFDCE8 100%);
+}
+
+.calendar-container {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 28px;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 8px 40px var(--shadow-pink);
+}
+
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.cal-month-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--pink-deep);
+  font-style: italic;
+}
+
+.cal-nav {
+  background: linear-gradient(135deg, var(--pink-light), var(--rose-gold-light));
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+  color: var(--text-dark);
+}
+
+.cal-nav:hover { transform: scale(1.15); }
+
+.cal-days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 8px;
+}
+
+.cal-day-label {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-light);
+  padding: 4px 0;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  border: 1.5px solid transparent;
+}
+
+.cal-day:hover { background: var(--pink-light); transform: scale(1.15); }
+.cal-day.empty { cursor: default; pointer-events: none; }
+
+.cal-day.selected {
+  background: linear-gradient(135deg, var(--pink-deep), var(--rose-gold));
+  color: white;
+  box-shadow: 0 4px 15px var(--shadow-pink);
+  transform: scale(1.15);
+}
+
+.stamp-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.stamp {
+  background: linear-gradient(135deg, var(--pink-deep), var(--rose-gold));
+  color: white;
+  border: 4px solid white;
+  border-radius: 16px;
+  padding: 24px 40px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 2rem;
+  transform: rotate(-12deg) scale(0);
+  box-shadow: 0 8px 40px rgba(232,119,154,0.6);
+  transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  text-align: center;
+}
+
+.stamp.show { transform: rotate(-12deg) scale(1); }
+
+/* ===================== PAGE 5 — AKTIVITAS ===================== */
+#page5 {
+  background: linear-gradient(160deg, #FFE0EC 0%, #FFF5FA 50%, #FFD6E7 100%);
+  justify-content: flex-start;
+  padding-top: 30px;
+}
+
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  max-width: 720px;
+  width: 100%;
+}
+
+.activity-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 2px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 18px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+}
+
+.activity-card:hover { transform: translateY(-8px) scale(1.04); }
+
+.activity-card.selected {
+  border-color: var(--pink-deep);
+  background: linear-gradient(135deg, rgba(232,119,154,0.2), rgba(255,255,255,0.6));
+  box-shadow: 0 8px 30px var(--shadow-pink);
+  transform: translateY(-6px) scale(1.05);
+}
+
+.activity-emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; animation: actBounce 2s ease-in-out infinite; }
+.activity-card:nth-child(2) .activity-emoji { animation-delay: 0.2s; }
+.activity-card:nth-child(3) .activity-emoji { animation-delay: 0.4s; }
+.activity-card:nth-child(4) .activity-emoji { animation-delay: 0.6s; }
+
+@keyframes actBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.activity-name { font-weight: 700; font-size: 0.82rem; color: var(--text-dark); line-height: 1.3; }
+.activity-check { position: absolute; top: 8px; right: 8px; font-size: 1rem; opacity: 0; transition: opacity 0.3s; }
+.activity-card.selected .activity-check { opacity: 1; }
+
+/* ===================== PAGE 6 — DRESSCODE ===================== */
+#page6 {
+  background: linear-gradient(160deg, #FFD6E7 0%, #FFF0F8 50%, #FFE4F2 100%);
+}
+
+.dresscode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 560px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.dress-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 2px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 20px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.dress-card:hover { transform: translateY(-6px) scale(1.04); }
+
+.dress-card.selected {
+  border-color: var(--pink-deep);
+  background: linear-gradient(135deg, rgba(232,119,154,0.2), rgba(255,255,255,0.6));
+  box-shadow: 0 8px 30px var(--shadow-pink);
+  transform: translateY(-6px) scale(1.06);
+}
+
+.dress-emoji { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+.dress-name { font-weight: 700; font-size: 0.85rem; color: var(--text-dark); }
+
+.chibi-couple {
+  font-size: 5rem;
+  text-align: center;
+  margin-bottom: 20px;
+  position: relative;
+  height: 80px;
+}
+
+.chibi-girl, .chibi-boy {
+  font-size: 4rem;
+  display: inline-block;
+  animation: coupleFloat 3s ease-in-out infinite;
+  transition: all 0.5s ease;
+}
+
+.chibi-boy { animation-delay: 0.5s; }
+
+@keyframes coupleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ===================== PAGE 7 — PESAN ===================== */
+#page7 {
+  background: linear-gradient(160deg, #FFF0F8 0%, #FFDCE8 50%, #FFF0F8 100%);
+}
+
+.message-box {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 36px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 8px 40px var(--shadow-pink);
+  text-align: center;
+}
+
+.msg-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--text-dark);
+  font-style: italic;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.msg-sub { font-size: 0.95rem; color: var(--text-mid); margin-bottom: 20px; font-weight: 600; }
+
+.msg-textarea {
+  width: 100%;
+  height: 130px;
+  background: rgba(255,255,255,0.6);
+  border: 2px solid var(--pink-light);
+  border-radius: 16px;
+  padding: 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  color: var(--text-dark);
+  resize: none;
+  outline: none;
+  transition: border-color 0.3s;
+  line-height: 1.6;
+}
+
+.msg-textarea:focus { border-color: var(--pink-deep); }
+.msg-textarea::placeholder { color: var(--text-light); }
+
+.typing-hearts {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ===================== PAGE 8 — SURAT CINTA ===================== */
+#page8 {
+  background: linear-gradient(160deg, #FFE8F2 0%, #FFF5FA 50%, #FFD6E7 100%);
+}
+
+.letter-container {
+  max-width: 520px;
+  width: 100%;
+  position: relative;
+}
+
+.letter-card {
+  background: linear-gradient(135deg, #FFFAF5, #FFF5F8);
+  border: 1.5px solid #FFD6E3;
+  border-radius: 4px 4px 4px 4px;
+  padding: 44px 44px 40px;
+  box-shadow: 0 12px 50px rgba(201,144,138,0.25), 4px 4px 0 var(--rose-gold-light);
+  position: relative;
+}
+
+.letter-card::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: -12px;
+  bottom: -12px;
+  background: rgba(201,144,138,0.12);
+  border-radius: 4px;
+  z-index: -1;
+}
+
+.letter-deco-top {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  letter-spacing: 8px;
+}
+
+.letter-greeting {
+  font-family: 'Sacramento', cursive;
+  font-size: 2.2rem;
+  color: var(--pink-deep);
+  margin-bottom: 16px;
+}
+
+.letter-body {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--text-dark);
+  font-style: italic;
+  min-height: 160px;
+}
+
+.letter-sign {
+  font-family: 'Sacramento', cursive;
+  font-size: 2rem;
+  color: var(--rose-gold);
+  text-align: right;
+  margin-top: 20px;
+}
+
+.letter-deco-bottom {
+  text-align: center;
+  font-size: 1.4rem;
+  margin-top: 12px;
+  letter-spacing: 6px;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--pink-deep);
+  margin-left: 2px;
+  animation: blink 0.8s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ===================== PAGE 9 — HASIL ===================== */
+#page9 {
+  background: linear-gradient(160deg, #FFE0EC 0%, #FFF0F8 50%, #FFD6E7 100%);
+  justify-content: flex-start;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.result-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.result-yay {
+  font-family: 'Sacramento', cursive;
+  font-size: 3.5rem;
+  color: var(--pink-deep);
+  margin-bottom: 4px;
+}
+
+.result-sub { font-size: 1rem; color: var(--text-mid); font-weight: 600; }
+
+.result-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.result-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 20px var(--shadow-pink);
+}
+
+.result-card-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.result-card-value {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+.result-photo-card {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+/* ===================== PAGE 10 — DOWNLOAD ===================== */
+#page10 {
+  background: linear-gradient(160deg, #1A0A12 0%, #2D1020 40%, #1A0A12 100%);
+  position: relative;
+}
+
+.stars-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.moon {
+  position: absolute;
+  top: 8%;
+  right: 15%;
+  font-size: 5rem;
+  animation: moonGlow 4s ease-in-out infinite;
+}
+
+@keyframes moonGlow {
+  0%, 100% { filter: drop-shadow(0 0 15px rgba(255,220,180,0.6)); }
+  50% { filter: drop-shadow(0 0 35px rgba(255,220,180,0.9)); }
+}
+
+.download-card {
+  background: linear-gradient(135deg, rgba(255,240,248,0.12), rgba(255,255,255,0.06));
+  backdrop-filter: blur(30px);
+  border: 1.5px solid rgba(255,200,220,0.3);
+  border-radius: 28px;
+  padding: 40px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.dl-title {
+  font-family: 'Sacramento', cursive;
+  font-size: 2.8rem;
+  color: #FFD6E7;
+  margin-bottom: 6px;
+}
+
+.dl-sub { color: rgba(255,200,220,0.8); font-size: 0.9rem; font-weight: 600; margin-bottom: 24px; }
+
+.invitation-preview {
+  background: linear-gradient(135deg, #FFF5FA, #FFE4F0);
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 24px;
+  text-align: center;
+  position: relative;
+}
+
+.inv-header { font-family: 'Sacramento', cursive; font-size: 2rem; color: var(--pink-deep); margin-bottom: 12px; }
+.inv-detail { font-size: 0.85rem; color: var(--text-mid); font-weight: 600; line-height: 1.9; }
+
+.btn-download {
+  background: linear-gradient(135deg, #E8779A, #C9908A, #D4AF7A);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 18px 48px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(232,119,154,0.5);
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  animation: dlPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes dlPulse {
+  0%, 100% { box-shadow: 0 8px 30px rgba(232,119,154,0.5); }
+  50% { box-shadow: 0 12px 45px rgba(232,119,154,0.8), 0 0 30px rgba(212,175,122,0.4); }
+}
+
+.btn-download:hover { transform: translateY(-4px) scale(1.03); }
+
+/* ===================== CONFETTI ===================== */
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 500;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===================== NAVIGATION DOT ===================== */
+.page-dots {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 300;
+}
+
+.page-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(232,119,154,0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.page-dot.active {
+  background: var(--pink-deep);
+  transform: scale(1.4);
+}
+
+/* ===================== PROGRESS BAR ===================== */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink-deep), var(--gold));
+  z-index: 400;
+  transition: width 0.7s ease;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 600px) {
+  .activities-grid { grid-template-columns: repeat(2, 1fr); }
+  .months-grid { grid-template-columns: repeat(2, 1fr); }
+  .result-cards-grid { grid-template-columns: 1fr; }
+  .glass-card { padding: 24px; }
+  .p2-question { font-size: 1.6rem; }
+  .p1-title { font-size: 2.5rem; }
+  .dresscode-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Hidden utility */
+.hidden { display: none !important; }
+
+/* Section label */
+.section-emoji { font-size: 0.9rem; margin-right: 4px; }
+
+/* Love rain */
+.love-rain-heart {
+  position: fixed;
+  top: -30px;
+  font-size: 1.2rem;
+  animation: rainFall linear forwards;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@keyframes rainFall {
+  from { transform: translateY(0) rotate(0deg); opacity: 1; }
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.sparkle-star {
+  position: fixed;
+  pointer-events: none;
+  z-index: 998;
+  animation: sparklePop 0.8s ease-out forwards;
+}
+
+@keyframes sparklePop {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  60% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar" style="width:10%"></div>
+
+<!-- Page Dots -->
+<div class="page-dots" id="pageDots"></div>
+
+<!-- BG Canvas -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page active" id="page1">
+  <!-- Clouds -->
+  <div class="p1-clouds" id="clouds"></div>
+
+  <div class="glass-card" style="max-width:400px;width:100%;text-align:center;position:relative;z-index:2;">
+    <!-- Heart photo frame -->
+    <div class="photo-frame-heart">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="heartClip">
+            <path d="M100 170 C100 170 20 120 20 70 C20 40 45 20 70 30 C80 34 90 42 100 55 C110 42 120 34 130 30 C155 20 180 40 180 70 C180 120 100 170 100 170Z"/>
+          </clipPath>
+          <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#F4A8C0"/>
+            <stop offset="100%" style="stop-color:#E8779A"/>
+          </linearGradient>
+        </defs>
+        <!-- Heart shape -->
+        <path d="M100 170 C100 170 20 120 20 70 C20 40 45 20 70 30 C80 34 90 42 100 55 C110 42 120 34 130 30 C155 20 180 40 180 70 C180 120 100 170 100 170Z" fill="url(#heartGrad)" opacity="0.9"/>
+        <!-- Photo placeholder circle -->
+        <circle cx="100" cy="88" r="50" fill="rgba(255,255,255,0.3)" clip-path="url(#heartClip)"/>
+        <!-- Photo emoji placeholder -->
+        <text x="100" y="100" text-anchor="middle" font-size="50" dy=".35em" clip-path="url(#heartClip)">📷</text>
+        <!-- Inner border -->
+        <path d="M100 165 C100 165 24 117 24 70 C24 43 48 24 72 33 C82 37 91 45 100 57 C109 45 118 37 128 33 C152 24 176 43 176 70 C176 117 100 165 100 165Z" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <h1 class="p1-title">Hai Cantik 💖</h1>
+    <p class="p1-subtitle" style="font-size:1.05rem;margin-bottom:24px;">Aku punya pertanyaan penting nih...</p>
+
+    <button class="btn-primary" onclick="openEnvelope()">
+      Buka Undangan 💌
+    </button>
+  </div>
+
+  <!-- Floating hearts -->
+  <div id="floatingHearts1" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+</div>
+
+<!-- Envelope Overlay -->
+<div class="envelope-overlay" id="envelopeOverlay">
+  <div class="envelope" id="envelopeEl">
+    <div class="envelope-body">
+      <div class="envelope-flap" id="envelopeFlap"></div>
+      <div class="envelope-heart">💌</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page" id="page2">
+  <div class="glass-card" style="max-width:480px;width:100%;text-align:center;position:relative;z-index:2;">
+    <div class="chibi-cat">🐱</div>
+
+    <p class="p2-question">Kalau aku ngajak kamu jalan...<br>kamu mau nggak? 🥺💖</p>
+
+    <div class="p2-buttons" id="p2Buttons">
+      <button class="btn-yes" onclick="handleYes()">💖 MAU BANGET</button>
+      <button class="btn-no" id="btnNo" onmouseenter="runAway(event)" ontouchstart="runAway(event)">🙈 NGGAK MAU</button>
+    </div>
+
+    <p style="font-size:0.8rem;color:var(--text-light);margin-top:16px;">Hint: tombol yang satu itu susah banget dipencet 😄</p>
+  </div>
+  <div id="floatingHearts2" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+</div>
+
+<!-- ==================== PAGE 3 ==================== -->
+<div class="page" id="page3">
+  <div style="text-align:center;max-width:640px;width:100%;position:relative;z-index:2;">
+    <h2 class="page-title">Pilih Bulannya 🌸</h2>
+    <p class="page-sub">Kita mau date bulan apa nih? 💭</p>
+
+    <div class="months-grid" style="margin:0 auto 24px;">
+      <div class="month-card" onclick="selectMonth(this,'Juni','🌸')" data-month="Juli">
+        <span class="month-emoji">🌸</span>
+        <span class="month-name">Juli</span>
+        <div class="month-hearts"></div>
+      </div>
+      <div class="month-card" onclick="selectMonth(this,'Juli','🌻')" data-month="Agustus">
+        <span class="month-emoji">🌻</span>
+        <span class="month-name">Agustus</span>
+        <div class="month-hearts"></div>
+      </div>
+      <div class="month-card" onclick="selectMonth(this,'Agustus','🍂')" data-month="September">
+        <span class="month-emoji">🍂</span>
+        <span class="month-name">September</span>
+        <div class="month-hearts"></div>
+      </div>
+      <div class="month-card" onclick="selectMonth(this,'September','🎃')" data-month="Oktober">
+        <span class="month-emoji">🎃</span>
+        <span class="month-name">Oktober</span>
+        <div class="month-hearts"></div>
+      </div>
+      <div class="month-card" onclick="selectMonth(this,'Oktober','🍁')" data-month="November">
+        <span class="month-emoji">🍁</span>
+        <span class="month-name">November</span>
+        <div class="month-hearts"></div>
+      </div>
+      <div class="month-card" onclick="selectMonth(this,'November','❄️')" data-month="Desember">
+        <span class="month-emoji">❄️</span>
+        <span class="month-name">Desember</span>
+        <div class="month-hearts"></div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goToPage(4)" id="btnMonth" style="opacity:0.5;pointer-events:none;">
+      Lanjut ➜
+    </button>
+  </div>
+</div>
+
+<!-- ==================== PAGE 4 ==================== -->
+<div class="page" id="page4">
+  <div style="text-align:center;max-width:400px;width:100%;position:relative;z-index:2;">
+    <h2 class="page-title">Pilih Tanggalnya 📅</h2>
+    <p class="page-sub" id="calSubtitle">Bulan <span id="selectedMonthLabel">-</span></p>
+
+    <div class="calendar-container">
+      <div class="cal-header">
+        <button class="cal-nav" onclick="changeCalMonth(-1)">◀</button>
+        <span class="cal-month-name" id="calMonthName">Juli 2026</span>
+        <button class="cal-nav" onclick="changeCalMonth(1)">▶</button>
+      </div>
+
+      <div class="cal-days-header">
+        <div class="cal-day-label">Min</div>
+        <div class="cal-day-label">Sen</div>
+        <div class="cal-day-label">Sel</div>
+        <div class="cal-day-label">Rab</div>
+        <div class="cal-day-label">Kam</div>
+        <div class="cal-day-label">Jum</div>
+        <div class="cal-day-label">Sab</div>
+      </div>
+
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <button class="btn-primary" onclick="goToPage(5)" id="btnDate" style="opacity:0.5;pointer-events:none;margin-top:20px;">
+      Lanjut ➜
+    </button>
+  </div>
+
+  <!-- Stamp -->
+  <div class="stamp-overlay" id="stampOverlay">
+    <div class="stamp" id="stampEl">DATE CONFIRMED 💖</div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 5 ==================== -->
+<div class="page" id="page5">
+  <div style="text-align:center;max-width:740px;width:100%;position:relative;z-index:2;">
+    <h2 class="page-title" style="margin-bottom:4px;">Mau ngapain? 🎡</h2>
+    <p class="page-sub" style="margin-bottom:20px;">Boleh pilih lebih dari satu ya~ 💖</p>
+
+    <div class="activities-grid" style="margin:0 auto 20px;">
+      <div class="activity-card" onclick="toggleActivity(this,'🎬 Nonton Bioskop')">
+        <span class="activity-emoji">🎬</span>
+        <span class="activity-name">Nonton Bioskop</span>
+        <span class="activity-check">✅</span>
+      </div>
+      <div class="activity-card" onclick="toggleActivity(this,'☕ Cafe Date')">
+        <span class="activity-emoji">☕</span>
+        <span class="activity-name">Cafe Date</span>
+        <span class="activity-check">✅</span>
+      </div>
+      <div class="activity-card" onclick="toggleActivity(this,'🌸 Piknik Lucu')">
+        <span class="activity-emoji">🌸</span>
+        <span class="activity-name">Piknik Lucu</span>
+        <span class="activity-check">✅</span>
+      </div>
+      <div class="activity-card" onclick="toggleActivity(this,'🍜 Makan Favorit')">
+        <span class="activity-emoji">🍜</span>
+        <span class="activity-name">Makan Favorit</span>
+        <span class="activity-check">✅</span>
+      </div>
+      <div class="activity-card" onclick="toggleActivity(this,'🎮 Main Arcade')">
+        <span class="activity-emoji">🎮</span>
+        <span class="activity-name">Main Arcade</span>
+        <span class="activity-check">✅</span>
+      </div>
+      <div class="activity-card" onclick="toggleActivity(this,'📸 Hunting Foto')">
+        <span class="activity-emoji">📸</span>
+        <span class="activity-name">Hunting Foto</span>
+        <span class="activity-check">✅</span>
+      </div>
+      <div class="activity-card" onclick="toggleActivity(this,'🌇 Sunset Date')">
+        <span class="activity-emoji">🌇</span>
+        <span class="activity-name">Sunset Date</span>
+        <span class="activity-check">✅</span>
+      </div>
+      <div class="activity-card" onclick="toggleActivity(this,'🛍️ Window Shopping')">
+        <span class="activity-emoji">🛍️</span>
+        <span class="activity-name">Window Shopping</span>
+        <span class="activity-check">✅</span>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goToPage(6)" id="btnAct" style="opacity:0.5;pointer-events:none;">
+      Lanjut ➜
+    </button>
+  </div>
+</div>
+
+<!-- ==================== PAGE 6 ==================== -->
+<div class="page" id="page6">
+  <div style="text-align:center;max-width:580px;width:100%;position:relative;z-index:2;">
+    <h2 class="page-title">Dresscode Kita 👗</h2>
+    <p class="page-sub" style="margin-bottom:16px;">Mau outfit yang mana? 💕</p>
+
+    <div class="chibi-couple" style="margin-bottom:20px;">
+      <span class="chibi-girl" id="chibigirl">👧</span>
+      <span style="font-size:2rem;vertical-align:middle;">💕</span>
+      <span class="chibi-boy" id="chibiboy">👦</span>
+    </div>
+
+    <div class="dresscode-grid" style="margin:0 auto 20px;">
+      <div class="dress-card" onclick="selectDress(this,'💗 Couple Pink','👰','🤵')">
+        <span class="dress-emoji">💗</span>
+        <span class="dress-name">Couple Pink</span>
+      </div>
+      <div class="dress-card" onclick="selectDress(this,'🤍 White Elegant','👸','🤴')">
+        <span class="dress-emoji">🤍</span>
+        <span class="dress-name">White Elegant</span>
+      </div>
+      <div class="dress-card" onclick="selectDress(this,'🌸 Casual Gemoy','🙋‍♀️','🙋‍♂️')">
+        <span class="dress-emoji">🌸</span>
+        <span class="dress-name">Casual Gemoy</span>
+      </div>
+      <div class="dress-card" onclick="selectDress(this,'✨ Soft Girl','🧖‍♀️','🧑')">
+        <span class="dress-emoji">✨</span>
+        <span class="dress-name">Soft Girl</span>
+      </div>
+      <div class="dress-card" onclick="selectDress(this,'🎀 Korean Style','💃','🕺')">
+        <span class="dress-emoji">🎀</span>
+        <span class="dress-name">Korean Style</span>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goToPage(7)" id="btnDress" style="opacity:0.5;pointer-events:none;">
+      Lanjut ➜
+    </button>
+  </div>
+</div>
+
+<!-- ==================== PAGE 7 ==================== -->
+<div class="page" id="page7">
+  <div style="text-align:center;max-width:500px;width:100%;position:relative;z-index:2;">
+    <h2 class="page-title" style="margin-bottom:8px;">Pesan Untukku 💌</h2>
+    <div class="message-box" style="position:relative;">
+      <p class="msg-title">Sebelum lanjut...<br>ada pesan buat aku nggak? 🥺</p>
+      <p class="msg-sub">Tulis apa aja ya, aku mau baca kok~ 💖</p>
+      <div style="position:relative;">
+        <textarea class="msg-textarea" id="msgInput" placeholder="Tulis pesan cintamu di sini..." oninput="onMsgType()"></textarea>
+        <div class="typing-hearts" id="typingHeartsArea"></div>
+      </div>
+      <div style="margin-top:8px;font-size:0.8rem;color:var(--text-light);text-align:right;" id="charCount">0 karakter</div>
+    </div>
+
+    <button class="btn-primary" onclick="goToPage(8)" style="margin-top:20px;">
+      Lanjut ➜ 💖
+    </button>
+  </div>
+</div>
+
+<!-- ==================== PAGE 8 ==================== -->
+<div class="page" id="page8">
+  <div style="max-width:520px;width:100%;position:relative;z-index:2;">
+    <h2 class="page-title" style="text-align:center;margin-bottom:16px;">Surat Untukmu 💝</h2>
+
+    <div class="letter-container">
+      <div class="letter-card" id="letterCard">
+        <div class="letter-deco-top">🌸 ✨ 💖 ✨ 🌸</div>
+        <div class="letter-greeting">Sayang,</div>
+        <div class="letter-body" id="letterBody">
+          <span id="letterText"></span><span class="typewriter-cursor" id="twCursor"></span>
+        </div>
+        <div class="letter-sign">— dengan cinta 💕</div>
+        <div class="letter-deco-bottom">🌹 💌 🌹</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px;">
+      <button class="btn-primary" onclick="goToPage(9)" id="btnLetter" style="opacity:0.5;pointer-events:none;">
+        Lihat Undangan ➜ 🎉
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 9 ==================== -->
+<div class="page" id="page9">
+  <div style="max-width:620px;width:100%;position:relative;z-index:2;">
+    <div class="result-header">
+      <p class="result-yay">Yeayyy 💖</p>
+      <p class="result-sub">Date kita resmi terjadwal! 🎉</p>
+    </div>
+
+    <div class="result-cards-grid">
+      <!-- Photo -->
+      <div class="result-card result-photo-card">
+        <div style="font-size:3.5rem;margin-bottom:8px;animation:heartBeat 2s ease-in-out infinite;">💑</div>
+        <div style="font-family:'Sacramento',cursive;font-size:1.8rem;color:var(--pink-deep);">Our Date! 🌸</div>
+      </div>
+      <!-- Month -->
+      <div class="result-card">
+        <div class="result-card-label"><span>📅</span> Bulan</div>
+        <div class="result-card-value" id="r-month">-</div>
+      </div>
+      <!-- Date -->
+      <div class="result-card">
+        <div class="result-card-label"><span>📅</span> Tanggal</div>
+        <div class="result-card-value" id="r-date">-</div>
+      </div>
+      <!-- Activities -->
+      <div class="result-card" style="grid-column:1/-1;">
+        <div class="result-card-label"><span>🎡</span> Aktivitas</div>
+        <div class="result-card-value" id="r-acts">-</div>
+      </div>
+      <!-- Dresscode -->
+      <div class="result-card">
+        <div class="result-card-label"><span>👗</span> Dresscode</div>
+        <div class="result-card-value" id="r-dress">-</div>
+      </div>
+      <!-- Message -->
+      <div class="result-card">
+        <div class="result-card-label"><span>💌</span> Pesan</div>
+        <div class="result-card-value" id="r-msg" style="font-style:italic;font-size:0.9rem;">-</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px;">
+      <button class="btn-primary" onclick="goToPage(10)">
+        Lihat Undangan Final ✨
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 10 ==================== -->
+<div class="page" id="page10">
+  <!-- Stars -->
+  <div class="stars-container" id="starsContainer"></div>
+  <div class="moon">🌙</div>
+
+  <!-- Floating hearts for night page -->
+  <div id="floatingHearts10" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+
+  <div class="download-card" id="downloadCard">
+    <div class="dl-title">Undangan Date 💖</div>
+    <div class="dl-sub">Ini undanganmu yang resmi & spesial~ ✨</div>
+
+    <!-- Invitation Preview (this gets screenshotted) -->
+    <div class="invitation-preview" id="invPreview">
+      <div class="inv-header">💌 Date Invitation 💌</div>
+      <div class="letter-deco-top" style="font-size:1.2rem;margin-bottom:12px;">🌸 ✨ 💕 ✨ 🌸</div>
+      <div style="font-family:'Sacramento',cursive;font-size:1.5rem;color:var(--pink-deep);margin-bottom:8px;">Sayang, yuk kita date!</div>
+      <div class="inv-detail" id="inv-detail-text">
+        Memuat detail...
+      </div>
+      <div style="margin-top:12px;font-size:1.3rem;letter-spacing:4px;">💖 💕 💖</div>
+    </div>
+
+    <button class="btn-download" onclick="downloadInvitation()">
+      📥 Download Undangan
+    </button>
+
+    <p style="color:rgba(255,200,220,0.6);font-size:0.8rem;margin-top:12px;">Format PNG • Kualitas Tinggi ✨</p>
+  </div>
+</div>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+// ===================== STATE =====================
+const state = {
+  currentPage: 1,
+  totalPages: 10,
+  selectedMonth: null,
+  selectedMonthEmoji: null,
+  selectedDate: null,
+  calMonth: 6, // 0-indexed (6=July)
+  calYear: 2026,
+  selectedActivities: [],
+  selectedDress: null,
+  message: '',
+};
+
+// Month names mapping
+const monthMap = {
+  'Juli': 6, 'Agustus': 7, 'September': 8,
+  'Oktober': 9, 'November': 10, 'Desember': 11
+};
+
+// ===================== PAGE SYSTEM =====================
+function goToPage(num) {
+  if (num < 1 || num > state.totalPages) return;
+
+  // Exit current
+  const current = document.getElementById('page' + state.currentPage);
+  current.classList.remove('active');
+  current.classList.add('exit');
+  setTimeout(() => current.classList.remove('exit'), 800);
+
+  state.currentPage = num;
+
+  // Enter new
+  const next = document.getElementById('page' + num);
+  next.classList.add('active');
+
+  // Update UI
+  updateProgressBar();
+  updateDots();
+  onPageEnter(num);
+
+  // Scroll to top
+  setTimeout(() => { next.scrollTop = 0; }, 50);
+}
+
+function updateProgressBar() {
+  const pct = (state.currentPage / state.totalPages) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function updateDots() {
+  const dots = document.querySelectorAll('.page-dot');
+  dots.forEach((d, i) => {
+    d.classList.toggle('active', i + 1 === state.currentPage);
+  });
+}
+
+function onPageEnter(num) {
+  if (num === 3) initPage3();
+  if (num === 4) initCalendar();
+  if (num === 8) startLetter();
+  if (num === 9) fillResults();
+  if (num === 10) {
+    initPage10();
+    fillInvitation();
+  }
+}
+
+// ===================== INIT DOTS =====================
+function initDots() {
+  const container = document.getElementById('pageDots');
+  for (let i = 1; i <= state.totalPages; i++) {
+    const d = document.createElement('div');
+    d.className = 'page-dot' + (i === 1 ? ' active' : '');
+    d.onclick = () => {
+      // Only allow going back
+      if (i <= state.currentPage) goToPage(i);
+    };
+    container.appendChild(d);
+  }
+}
+
+// ===================== FLOATING HEARTS =====================
+function createFloatingHearts(containerId, count = 15) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const hearts = ['💖', '💕', '💗', '💓', '✨', '🌸', '💝'];
+
+  for (let i = 0; i < count; i++) {
+    const h = document.createElement('div');
+    h.className = 'float-heart';
+    h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.fontSize = (0.8 + Math.random() * 1.5) + 'rem';
+    h.style.animationDuration = (8 + Math.random() * 12) + 's';
+    h.style.animationDelay = (Math.random() * 10) + 's';
+    container.appendChild(h);
+  }
+}
+
+// ===================== BG CANVAS — SPARKLES =====================
+function initBgCanvas() {
+  const canvas = document.getElementById('bgCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = [];
+  for (let i = 0; i < 60; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 3 + 1,
+      speedX: (Math.random() - 0.5) * 0.5,
+      speedY: (Math.random() - 0.5) * 0.5,
+      alpha: Math.random(),
+      alphaSpeed: (Math.random() * 0.02 + 0.005) * (Math.random() > 0.5 ? 1 : -1),
+      color: `hsl(${330 + Math.random() * 40}, 80%, ${70 + Math.random() * 20}%)`,
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
+      ctx.fill();
+
+      p.x += p.speedX;
+      p.y += p.speedY;
+      p.alpha += p.alphaSpeed;
+      if (p.alpha <= 0 || p.alpha >= 1) p.alphaSpeed *= -1;
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+}
+
+// ===================== CLOUDS =====================
+function initClouds() {
+  const container = document.getElementById('clouds');
+  for (let i = 0; i < 6; i++) {
+    const cloud = document.createElement('div');
+    cloud.className = 'cloud';
+    const w = 80 + Math.random() * 120;
+    const h = 30 + Math.random() * 40;
+    cloud.style.cssText = `
+      width:${w}px;height:${h}px;
+      top:${5 + Math.random() * 60}%;
+      left:-200px;
+      animation-duration:${20 + Math.random() * 25}s;
+      animation-delay:${Math.random() * -30}s;
+      opacity:${0.6 + Math.random() * 0.3};
+    `;
+    container.appendChild(cloud);
+  }
+}
+
+// ===================== PAGE 1 — ENVELOPE =====================
+function openEnvelope() {
+  const overlay = document.getElementById('envelopeOverlay');
+  overlay.classList.add('show');
+
+  setTimeout(() => {
+    document.getElementById('envelopeFlap').classList.add('open');
+  }, 500);
+
+  setTimeout(() => {
+    overlay.classList.remove('show');
+    goToPage(2);
+  }, 1800);
+}
+
+// ===================== PAGE 2 — YES/NO =====================
+const NO_BTN_TEXTS = [
+  '🙈 NGGAK MAU', '😶 Hmm...', '🤔 Nanti aja', '😅 Aduh...',
+  '🙃 Hmm nggak deh', '🏃 Kabur dulu', '🙊 Nggak bisa',
+];
+let noEscapeCount = 0;
+
+function runAway(event) {
+  const btn = document.getElementById('btnNo');
+  const container = document.getElementById('p2Buttons');
+  const rect = container.getBoundingClientRect();
+  const bRect = btn.getBoundingClientRect();
+
+  const maxX = rect.width - bRect.width;
+  const maxY = rect.height - bRect.height;
+
+  const newX = Math.random() * maxX;
+  const newY = Math.random() * Math.max(maxY, 40) - 20;
+
+  btn.style.position = 'absolute';
+  btn.style.left = newX + 'px';
+  btn.style.top = newY + 'px';
+
+  noEscapeCount++;
+  if (noEscapeCount % 3 === 0) {
+    btn.textContent = NO_BTN_TEXTS[Math.floor(Math.random() * NO_BTN_TEXTS.length)];
+  }
+}
+
+function handleYes() {
+  // Love rain
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => spawnLoveRainHeart(), i * 80);
+  }
+  // Confetti
+  launchConfetti(60);
+
+  setTimeout(() => goToPage(3), 1200);
+}
+
+function spawnLoveRainHeart() {
+  const h = document.createElement('div');
+  h.className = 'love-rain-heart';
+  h.textContent = ['💖', '💕', '💗', '✨', '🌸', '💝'][Math.floor(Math.random() * 6)];
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+  h.style.animationDuration = (2 + Math.random() * 2) + 's';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 4000);
+}
+
+// ===================== CONFETTI =====================
+const CONFETTI_COLORS = ['#E8779A','#F4A8C0','#FFD6E3','#D4AF7A','#C9908A','#FFB6C1','#B5EAD7','#FF9AA2'];
+
+function launchConfetti(count = 40) {
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.background = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+      p.style.width = (6 + Math.random() * 10) + 'px';
+      p.style.height = (6 + Math.random() * 10) + 'px';
+      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      p.style.animationDuration = (2 + Math.random() * 2) + 's';
+      p.style.animationDelay = Math.random() * 0.5 + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 4000);
+    }, i * 30);
+  }
+}
+
+// ===================== PAGE 3 — MONTHS =====================
+function initPage3() {
+  // Reset
+  document.querySelectorAll('.month-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('btnMonth').style.opacity = '0.5';
+  document.getElementById('btnMonth').style.pointerEvents = 'none';
+  state.selectedMonth = null;
+}
+
+function selectMonth(el, month, emoji) {
+  document.querySelectorAll('.month-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.selectedMonth = month;
+  state.selectedMonthEmoji = emoji;
+  state.calMonth = monthMap[month];
+
+  // Spawn hearts on card
+  const heartsDiv = el.querySelector('.month-hearts');
+  heartsDiv.innerHTML = '';
+  for (let i = 0; i < 5; i++) {
+    const h = document.createElement('span');
+    h.textContent = '💖';
+    h.style.cssText = `
+      position:absolute;
+      left:${Math.random()*80+10}%;
+      top:${Math.random()*60+10}%;
+      font-size:${0.8 + Math.random() * 0.8}rem;
+      animation:floatUp ${2+Math.random()*2}s linear forwards;
+      pointer-events:none;
+    `;
+    heartsDiv.appendChild(h);
+    setTimeout(() => h.remove(), 3000);
+  }
+
+  const btn = document.getElementById('btnMonth');
+  btn.style.opacity = '1';
+  btn.style.pointerEvents = 'auto';
+}
+
+// ===================== PAGE 4 — CALENDAR =====================
+const MONTH_NAMES_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+function initCalendar() {
+  if (state.selectedMonth) {
+    state.calMonth = monthMap[state.selectedMonth];
+  }
+  document.getElementById('selectedMonthLabel').textContent = state.selectedMonth || 'Pilih bulan dulu';
+  renderCalendar();
+}
+
+function changeCalMonth(dir) {
+  state.calMonth += dir;
+  if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+  if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+  state.selectedDate = null;
+  document.getElementById('btnDate').style.opacity = '0.5';
+  document.getElementById('btnDate').style.pointerEvents = 'none';
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const grid = document.getElementById('calGrid');
+  const nameEl = document.getElementById('calMonthName');
+  nameEl.textContent = MONTH_NAMES_ID[state.calMonth] + ' ' + state.calYear;
+
+  const firstDay = new Date(state.calYear, state.calMonth, 1).getDay();
+  const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
+
+  grid.innerHTML = '';
+
+  // Empty cells
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement('div');
+    empty.className = 'cal-day empty';
+    grid.appendChild(empty);
+  }
+
+  // Day cells
+  for (let d = 1; d <= daysInMonth; d++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-day' + (d === state.selectedDate && state.calMonth === monthMap[state.selectedMonth] ? ' selected' : '');
+    cell.textContent = d;
+    cell.onclick = () => selectDate(d, cell);
+    grid.appendChild(cell);
+  }
+}
+
+function selectDate(day, cell) {
+  document.querySelectorAll('.cal-day').forEach(c => c.classList.remove('selected'));
+  cell.classList.add('selected');
+  state.selectedDate = day;
+
+  // Show stamp
+  const stampEl = document.getElementById('stampEl');
+  const overlay = document.getElementById('stampOverlay');
+  overlay.style.pointerEvents = 'all';
+  stampEl.classList.add('show');
+
+  setTimeout(() => {
+    stampEl.classList.remove('show');
+    overlay.style.pointerEvents = 'none';
+  }, 1500);
+
+  const btn = document.getElementById('btnDate');
+  btn.style.opacity = '1';
+  btn.style.pointerEvents = 'auto';
+
+  // Spawn sparkles
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement('span');
+    s.className = 'sparkle-star';
+    s.textContent = ['✨','⭐','💖','🌟'][Math.floor(Math.random()*4)];
+    s.style.left = (20 + Math.random() * 60) + 'vw';
+    s.style.top = (20 + Math.random() * 60) + 'vh';
+    s.style.fontSize = (1 + Math.random()) + 'rem';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1000);
+  }
+}
+
+// ===================== PAGE 5 — ACTIVITIES =====================
+function toggleActivity(el, name) {
+  el.classList.toggle('selected');
+  if (el.classList.contains('selected')) {
+    if (!state.selectedActivities.includes(name)) state.selectedActivities.push(name);
+    // Bounce
+    el.style.animation = 'none';
+    el.offsetHeight; // reflow
+    el.style.animation = '';
+  } else {
+    state.selectedActivities = state.selectedActivities.filter(a => a !== name);
+  }
+
+  const btn = document.getElementById('btnAct');
+  if (state.selectedActivities.length > 0) {
+    btn.style.opacity = '1';
+    btn.style.pointerEvents = 'auto';
+  } else {
+    btn.style.opacity = '0.5';
+    btn.style.pointerEvents = 'none';
+  }
+}
+
+// ===================== PAGE 6 — DRESSCODE =====================
+function selectDress(el, name, girlEmoji, boyEmoji) {
+  document.querySelectorAll('.dress-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.selectedDress = name;
+
+  // Update chibi
+  document.getElementById('chibigirl').textContent = girlEmoji;
+  document.getElementById('chibiboy').textContent = boyEmoji;
+
+  // Sparkles
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement('span');
+    s.className = 'sparkle-star';
+    s.textContent = '✨';
+    s.style.left = (30 + Math.random() * 40) + 'vw';
+    s.style.top = (30 + Math.random() * 40) + 'vh';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 900);
+  }
+
+  const btn = document.getElementById('btnDress');
+  btn.style.opacity = '1';
+  btn.style.pointerEvents = 'auto';
+}
+
+// ===================== PAGE 7 — MESSAGE =====================
+let msgHeartInterval = null;
+
+function onMsgType() {
+  const val = document.getElementById('msgInput').value;
+  state.message = val;
+  document.getElementById('charCount').textContent = val.length + ' karakter';
+
+  // Spawn typing hearts
+  if (val.length > 0 && Math.random() > 0.7) {
+    const area = document.getElementById('typingHeartsArea');
+    const h = document.createElement('div');
+    h.textContent = ['💖','💕','✨','💗'][Math.floor(Math.random()*4)];
+    h.style.cssText = `
+      position:absolute;
+      left:${Math.random()*80+10}%;
+      bottom:0;
+      font-size:${0.8+Math.random()*0.8}rem;
+      animation:floatUp 2s linear forwards;
+      pointer-events:none;
+    `;
+    area.appendChild(h);
+    setTimeout(() => h.remove(), 2000);
+  }
+}
+
+// ===================== PAGE 8 — LETTER =====================
+const LETTER_TEXT = `vien bongol jirr 💖`;
+
+let letterTyped = false;
+
+function startLetter() {
+  if (letterTyped) return;
+
+    const el = document.getElementById('letterText');
+  const btn = document.getElementById('btnLetter');
+
+  el.innerHTML = '<span id="twCursor">|</span>';
+  const cursor = el.querySelector('#twCursor');
+
+  let i = 0;
+  const chars = LETTER_TEXT.split('');
+
+  function type() {
+    if (i < chars.length) {
+      if (chars[i] === '\n') {
+        el.appendChild(document.createElement('br'));
+      } else {
+        el.insertBefore(document.createTextNode(chars[i]), cursor);
+      }
+      i++;
+      // Play tick sound (optional)
+      setTimeout(type, i < chars.length ? (chars[i] === '\n' ? 300 : 30 + Math.random() * 20) : 0);
+    } else {
+      letterTyped = true;
+      btn.style.opacity = '1';
+      btn.style.pointerEvents = 'auto';
+      // Celebrate
+      launchConfetti(30);
+    }
+  }
+  type();
+}
+
+// ===================== PAGE 9 — RESULTS =====================
+function fillResults() {
+  document.getElementById('r-month').textContent = (state.selectedMonthEmoji || '') + ' ' + (state.selectedMonth || '-');
+  document.getElementById('r-date').textContent = state.selectedDate ? state.selectedDate + ' ' + state.selectedMonth + ' 2026' : '-';
+  document.getElementById('r-acts').textContent = state.selectedActivities.length > 0 ? state.selectedActivities.join(', ') : '-';
+  document.getElementById('r-dress').textContent = state.selectedDress || '-';
+  document.getElementById('r-msg').textContent = state.message || '(tidak ada pesan)';
+
+  // Confetti
+  launchConfetti(50);
+}
+
+// ===================== PAGE 10 — DOWNLOAD =====================
+function initPage10() {
+  // Stars
+  const container = document.getElementById('starsContainer');
+  container.innerHTML = '';
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = 1 + Math.random() * 2.5;
+    s.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      animation-duration:${2+Math.random()*4}s;
+      animation-delay:${Math.random()*4}s;
+    `;
+    container.appendChild(s);
+  }
+
+  // Night floating hearts
+  createFloatingHearts('floatingHearts10', 20);
+
+  // Confetti burst
+  setTimeout(() => launchConfetti(40), 500);
+}
+
+function fillInvitation() {
+  const acts = state.selectedActivities.length > 0 ? state.selectedActivities.join(' • ') : '-';
+  const dateStr = state.selectedDate ? state.selectedDate + ' ' + state.selectedMonth + ' 2026' : '-';
+
+  document.getElementById('inv-detail-text').innerHTML = `
+    📅 Tanggal: <strong>${dateStr}</strong><br>
+    🎡 Aktivitas: <strong>${acts}</strong><br>
+    👗 Dresscode: <strong>${state.selectedDress || '-'}</strong><br>
+    💌 Pesan: <em>${state.message || '(tidak ada pesan)'}</em>
+  `;
+}
+
+async function downloadInvitation() {
+  const btn = document.querySelector('.btn-download');
+  btn.textContent = '⏳ Menyiapkan...';
+  btn.disabled = true;
+
+  // Create a canvas to draw the invitation
+  const canvas = document.createElement('canvas');
+  canvas.width = 800;
+  canvas.height = 900;
+  const ctx = canvas.getContext('2d');
+
+  // Background gradient
+  const grad = ctx.createLinearGradient(0, 0, 800, 900);
+  grad.addColorStop(0, '#FFE8F2');
+  grad.addColorStop(0.5, '#FFF5FA');
+  grad.addColorStop(1, '#FFD6E7');
+  ctx.fillStyle = grad;
+  ctx.roundRect(0, 0, 800, 900, 40);
+  ctx.fill();
+
+  // Border
+  ctx.strokeStyle = '#F4A8C0';
+  ctx.lineWidth = 3;
+  ctx.roundRect(15, 15, 770, 870, 30);
+  ctx.stroke();
+
+  // Inner border dashes
+  ctx.strokeStyle = '#FFB6C8';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([8, 6]);
+  ctx.roundRect(28, 28, 744, 844, 24);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Title
+  ctx.font = 'bold 52px serif';
+  ctx.fillStyle = '#E8779A';
+  ctx.textAlign = 'center';
+  ctx.fillText('💌 Date Invitation 💌', 400, 100);
+
+  // Decorative flowers
+  ctx.font = '32px serif';
+  ctx.fillText('🌸 ✨ 💖 ✨ 🌸', 400, 148);
+
+  // Subtitle
+  ctx.font = 'italic 28px serif';
+  ctx.fillStyle = '#8A5A6A';
+  ctx.fillText('Sayang, yuk kita date!', 400, 200);
+
+  // Divider
+  ctx.fillStyle = '#F4A8C0';
+  ctx.fillRect(100, 220, 600, 2);
+
+  // Details box
+  const boxGrad = ctx.createLinearGradient(100, 240, 700, 500);
+  boxGrad.addColorStop(0, 'rgba(255,255,255,0.8)');
+  boxGrad.addColorStop(1, 'rgba(255,220,235,0.8)');
+  ctx.fillStyle = boxGrad;
+  ctx.roundRect(80, 240, 640, 350, 20);
+  ctx.fill();
+  ctx.strokeStyle = '#F4A8C0';
+  ctx.lineWidth = 2;
+  ctx.roundRect(80, 240, 640, 350, 20);
+  ctx.stroke();
+
+  const dateStr = state.selectedDate ? state.selectedDate + ' ' + state.selectedMonth + ' 2026' : '-';
+  const acts = state.selectedActivities.length > 0 ? state.selectedActivities.join(' • ') : '-';
+  const dress = state.selectedDress || '-';
+  const msg = state.message || '(tidak ada pesan)';
+
+  ctx.textAlign = 'left';
+
+  // Details
+  const details = [
+    { label: '📅 Tanggal', value: dateStr },
+    { label: '🎡 Aktivitas', value: acts },
+    { label: '👗 Dresscode', value: dress },
+  ];
+
+  let y = 285;
+  details.forEach(d => {
+    ctx.font = 'bold 22px Arial, sans-serif';
+    ctx.fillStyle = '#C9908A';
+    ctx.fillText(d.label, 120, y);
+    ctx.font = '20px Arial, sans-serif';
+    ctx.fillStyle = '#5C3A4A';
+
+    // Word wrap for value
+    const maxWidth = 480;
+    const words = d.value.split(' ');
+    let line = '';
+    let lineY = y + 30;
+    words.forEach((word, idx) => {
+      const test = line + (idx > 0 ? ' ' : '') + word;
+      if (ctx.measureText(test).width > maxWidth && idx > 0) {
+        ctx.fillText(line, 120, lineY);
+        line = word;
+        lineY += 26;
+        y += 26;
+      } else {
+        line = test;
+      }
+    });
+    ctx.fillText(line, 120, lineY);
+    y += 75;
+  });
+
+  // Message
+  ctx.font = 'bold 22px Arial, sans-serif';
+  ctx.fillStyle = '#C9908A';
+  ctx.fillText('💌 Pesan', 120, y);
+  ctx.font = 'italic 19px serif';
+  ctx.fillStyle = '#5C3A4A';
+
+  // Wrap message
+  const msgWords = msg.split(' ');
+  let msgLine = '';
+  let msgY = y + 30;
+  msgWords.forEach((word, idx) => {
+    const test = msgLine + (idx > 0 ? ' ' : '') + word;
+    if (ctx.measureText(test).width > 540 && idx > 0) {
+      ctx.fillText(msgLine, 120, msgY);
+      msgLine = word;
+      msgY += 26;
+    } else {
+      msgLine = test;
+    }
+  });
+  ctx.fillText(msgLine, 120, msgY);
+
+  // Bottom section
+  ctx.textAlign = 'center';
+
+  ctx.fillStyle = '#F4A8C0';
+  ctx.fillRect(100, 640, 600, 2);
+
+  ctx.font = 'bold italic 32px serif';
+  ctx.fillStyle = '#E8779A';
+  ctx.fillText('Yeayyy! Date kita resmi terjadwal 🎉', 400, 700);
+
+  ctx.font = '26px serif';
+  ctx.fillStyle = '#8A5A6A';
+  ctx.fillText('Aku sayang kamu~ 💖', 400, 745);
+
+  ctx.font = '30px serif';
+  ctx.fillText('💕 🌸 💖 🌸 💕', 400, 800);
+
+  // Corner decorations
+  const corners = [
+    [50, 50], [750, 50], [50, 850], [750, 850]
+  ];
+  ctx.font = '28px serif';
+  corners.forEach(([x, y]) => ctx.fillText('🌸', x, y));
+
+  // Download
+  const link = document.createElement('a');
+  link.download = 'undangan-date-kita.png';
+  link.href = canvas.toDataURL('image/png', 1.0);
+  link.click();
+
+  btn.textContent = '✅ Berhasil Download!';
+  setTimeout(() => {
+    btn.textContent = '📥 Download Undangan';
+    btn.disabled = false;
+  }, 3000);
+}
+
+// ===================== SPARKLE ON CLICK =====================
+document.addEventListener('click', (e) => {
+  for (let i = 0; i < 3; i++) {
+    const s = document.createElement('span');
+    s.className = 'sparkle-star';
+    s.textContent = ['✨','💖','🌸','⭐'][Math.floor(Math.random()*4)];
+    s.style.left = (e.clientX - 10 + (Math.random()-0.5)*40) + 'px';
+    s.style.top = (e.clientY - 10 + (Math.random()-0.5)*40) + 'px';
+    s.style.fontSize = '1.2rem';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 900);
+  }
+});
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', () => {
+  initDots();
+  initBgCanvas();
+  initClouds();
+  createFloatingHearts('floatingHearts1', 20);
+  createFloatingHearts('floatingHearts2', 15);
+
+  // Keyboard nav
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') goToPage(Math.min(state.currentPage + 1, state.totalPages));
+    if (e.key === 'ArrowLeft') goToPage(Math.max(state.currentPage - 1, 1));
+  });
+});
+</script>
+</body>
+</html>
